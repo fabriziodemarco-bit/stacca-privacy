@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support – Unplug!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #1a1a2e;
+      --accent:    #2a52be;
+      --accent-lt: #e8edf9;
+      --muted:     #5a5a72;
+      --rule:      #e2e2ec;
+      --bg:        #fafafa;
+      --card:      #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--rule);
+      padding: 2.5rem 1.5rem 2rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 1px 12px rgba(0,0,0,.06);
+    }
+
+    header .app-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--accent);
+      letter-spacing: -.02em;
+    }
+
+    header .doc-title {
+      font-size: .85rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: .25rem;
+    }
+
+    header .date-badge {
+      display: inline-block;
+      margin-top: .75rem;
+      background: var(--accent-lt);
+      color: var(--accent);
+      font-size: .78rem;
+      font-weight: 500;
+      padding: .25rem .85rem;
+      border-radius: 99px;
+      letter-spacing: .04em;
+    }
+
+    /* ── LANG SELECTOR ── */
+    .lang-selector {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    
+    .lang-btn {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    
+    .lang-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* ── LAYOUT ── */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 6rem;
+    }
+    
+    .lang-content {
+      display: none;
+    }
+    .lang-content.active {
+      display: block;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 14px;
+      padding: 2rem 2.2rem;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .45s ease both;
+    }
+
+    section:nth-child(1)  { animation-delay: .05s }
+    section:nth-child(2)  { animation-delay: .10s }
+    section:nth-child(3)  { animation-delay: .15s }
+    section:nth-child(4)  { animation-delay: .20s }
+    section:nth-child(5)  { animation-delay: .25s }
+    section:nth-child(6)  { animation-delay: .30s }
+    section:nth-child(7)  { animation-delay: .35s }
+    section:nth-child(8)  { animation-delay: .40s }
+    section:nth-child(9)  { animation-delay: .45s }
+    section:nth-child(10) { animation-delay: .50s }
+    section:nth-child(11) { animation-delay: .55s }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── HEADINGS ── */
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+    }
+
+    h1 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.9rem;
+      height: 1.9rem;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .78rem;
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 1.4rem 0 .5rem;
+      padding-bottom: .35rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ── BODY TEXT ── */
+    p {
+      color: var(--muted);
+      margin-bottom: .85rem;
+      font-size: .95rem;
+    }
+
+    p:last-child { margin-bottom: 0; }
+
+    /* ── LISTS ── */
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: .5rem 0 .85rem;
+    }
+
+    ul li {
+      color: var(--muted);
+      font-size: .95rem;
+      padding: .35rem 0 .35rem 1.4rem;
+      position: relative;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    ul li:last-child { border-bottom: none; }
+
+    ul li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: .75rem;
+      width: .5rem;
+      height: .5rem;
+      background: var(--accent);
+      border-radius: 50%;
+      opacity: .7;
+    }
+
+    /* ── HIGHLIGHT BOX ── */
+    .highlight {
+      background: var(--accent-lt);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: .85rem 1.1rem;
+      margin: .75rem 0;
+      font-size: .92rem;
+      color: var(--ink);
+    }
+
+    /* ── EMAIL LINK ── */
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color .2s;
+    }
+    a:hover { border-color: var(--accent); }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: .8rem;
+      color: #aaa;
+      border-top: 1px solid var(--rule);
+      margin-top: 1rem;
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 540px) {
+      section { padding: 1.4rem 1.2rem; }
+      header  { padding: 1.6rem 1rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="app-name">Unplug!</div>
+  <div class="doc-title">Support</div>
+  <div class="date-badge">Leave Work on Time · Android and iPhone</div>
+</header>
+
+<main>
+
+  <section>
+    <h1><span class="num">✉️</span>Write to us</h1>
+    <div class="highlight">
+      📧 <a href="mailto:staccalapp@gmail.com">staccalapp@gmail.com</a>
+    </div>
+    <p>Questions, problems or ideas? Write to us: a human will answer, usually within two working days. Tell us your phone model and what happened.</p>
+  </section>
+
+  <section>
+    <h1><span class="num">1</span>The alarm didn't talk (iPhone)</h1>
+    <ul>
+      <li>In the evening, keep the <strong>ringer on</strong> (the switch on the side of the iPhone) and the volume up: in silent mode, iPhone keeps notification sounds quiet.</li>
+      <li>Check <strong>Settings › Notifications › Unplug!</strong>: notifications, sounds and Time Sensitive notifications must be on.</li>
+      <li>If you use <strong>Focus</strong> or Do Not Disturb, allow Time Sensitive notifications or add Unplug! to the allowed apps.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h1><span class="num">2</span>The alarms stopped (iPhone)</h1>
+    <p>iPhone lets the app plan only about a week of evenings ahead. Open Unplug! once in a while (or tap "I'm out" in the evening) and it plans the next ones by itself. If it is about to run out, it tells you.</p>
+  </section>
+
+  <section>
+    <h1><span class="num">3</span>The alarm didn't ring (Android)</h1>
+    <ul>
+      <li>Allow notifications and alarms for Unplug! in Android settings.</li>
+      <li>Turn off battery optimization for Unplug!, so alerts arrive on time.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h1><span class="num">4</span>Premium</h1>
+    <ul>
+      <li><strong>Bought Premium on another phone, or reinstalled the app?</strong> Open Settings in Unplug! › Plan › <em>Restore purchases</em> (same Apple ID or Google account).</li>
+      <li><strong>Cancel the yearly plan:</strong> on iPhone, Settings › your name › Subscriptions; on Android, Google Play › Payments &amp; subscriptions. Cancel at least 24 hours before it renews.</li>
+      <li><strong>Refunds:</strong> on iPhone at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener">reportaproblem.apple.com</a>; on Android from your <a href="https://play.google.com/store/account/subscriptions" target="_blank" rel="noopener">Google Play account</a>.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h1><span class="num">5</span>Roast a coworker (iPhone)</h1>
+    <p>The video is made on your iPhone, with the name you type. Nothing is sent to us: the video leaves your phone only if you share it yourself. Please keep it friendly.</p>
+  </section>
+
+  <section>
+    <h1><span class="num">6</span>Privacy</h1>
+    <p>Unplug! collects no personal data: no accounts, no analytics, no ads. Read the <a href="https://fabriziodemarco-bit.github.io/stacca-privacy/">Privacy Policy</a>.</p>
+  </section>
+
+</main>
+
+<footer>
+  Unplug! · Support · <a href="https://fabriziodemarco-bit.github.io/stacca-privacy/">Privacy Policy</a> · <a href="mailto:staccalapp@gmail.com">staccalapp@gmail.com</a>
+</footer>
+
+</body>
+</html>
